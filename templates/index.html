@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Urban Mobility & Optimization System</title>
+  <meta name="description" content="Interactive dashboard for algorithm visualization and optimization — covering Divide & Conquer, Greedy, Dynamic Programming, Graph Algorithms, Backtracking, and Algorithm Analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">⚡</div>
+      <div class="brand-text">
+        <span class="brand-name">Urban Mobility</span>
+        <span class="brand-sub">Optimization System</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+      </a>
+      <div class="nav-group-label">Algorithms</div>
+      <a href="#" class="nav-item" data-section="divide-conquer">
+        <span class="nav-icon">✂️</span><span class="nav-label">Divide &amp; Conquer</span>
+      </a>
+      <a href="#" class="nav-item" data-section="greedy">
+        <span class="nav-icon">💡</span><span class="nav-label">Greedy</span>
+      </a>
+      <a href="#" class="nav-item" data-section="dynamic-programming">
+        <span class="nav-icon">🧠</span><span class="nav-label">Dynamic Programming</span>
+      </a>
+      <a href="#" class="nav-item" data-section="graph">
+        <span class="nav-icon">🕸️</span><span class="nav-label">Graph Algorithms</span>
+      </a>
+      <a href="#" class="nav-item" data-section="backtracking">
+        <span class="nav-icon">🔀</span><span class="nav-label">Backtracking &amp; B&amp;B</span>
+      </a>
+      <div class="nav-group-label">Insights</div>
+      <a href="#" class="nav-item" data-section="analysis">
+        <span class="nav-icon">📊</span><span class="nav-label">Algorithm Analysis</span>
+      </a>
+      <a href="#" class="nav-item" data-section="simulation">
+        <span class="nav-icon">🏙️</span><span class="nav-label">City Simulation</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-dot"></div>
+      <span>Backend Online</span>
+    </div>
+  </aside>
+
+  <!-- ── Top Bar ─────────────────────────────────────────────────── -->
+  <div class="top-bar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="top-bar-title" id="topBarTitle">Dashboard</div>
+    <div style="flex:1"></div>
+    <div class="top-bar-right">
+      <div class="badge-pill">Backend Online</div>
+    </div>
+  </div>
+
+  <!-- ── Main Content ───────────────────────────────────────────── -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ── Toast Container ──────────────────────────────────────── -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 1 — DASHBOARD
+    ════════════════════════════════════════════════════════════ -->
+    <section id="dashboard" class="page-section active">
+      <div class="section-header">
+        <h1>Smart Urban Mobility</h1>
+        <p>Optimization System — Algorithm Visualization Dashboard</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(99,102,241,0.15);color:#6366f1">✂️</div>
+          <div class="stat-info"><span class="stat-num">6</span><span class="stat-label">Phases Implemented</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(34,211,238,0.12);color:#22d3ee">⚙️</div>
+          <div class="stat-info"><span class="stat-num">20+</span><span class="stat-label">Algorithms</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(16,185,129,0.12);color:#10b981">🔗</div>
+          <div class="stat-info"><span class="stat-num">15+</span><span class="stat-label">REST Endpoints</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(245,158,11,0.12);color:#f59e0b">📊</div>
+          <div class="stat-info"><span class="stat-num">3</span><span class="stat-label">Live Comparisons</span></div>
+        </div>
+      </div>
+
+      <h2 class="section-sub-title">Quick Access</h2>
+      <div class="quick-grid">
+        <div class="quick-card" data-goto="divide-conquer">
+          <div class="qc-icon">✂️</div>
+          <h3>Divide &amp; Conquer</h3>
+          <p>Merge Sort, Quick Sort, Binary Search</p>
+        </div>
+        <div class="quick-card" data-goto="greedy">
+          <div class="qc-icon">💡</div>
+          <h3>Greedy Algorithms</h3>
+          <p>Fractional Knapsack, Job Scheduling</p>
+        </div>
+        <div class="quick-card" data-goto="dynamic-programming">
+          <div class="qc-icon">🧠</div>
+          <h3>Dynamic Programming</h3>
+          <p>0/1 Knapsack, LCS, TSP Held-Karp</p>
+        </div>
+        <div class="quick-card" data-goto="graph">
+          <div class="qc-icon">🕸️</div>
+          <h3>Graph Algorithms</h3>
+          <p>BFS, DFS, Dijkstra, Floyd-Warshall, MST</p>
+        </div>
+        <div class="quick-card" data-goto="backtracking">
+          <div class="qc-icon">🔀</div>
+          <h3>Backtracking &amp; B&amp;B</h3>
+          <p>N-Queens, Graph Coloring, TSP B&amp;B</p>
+        </div>
+        <div class="quick-card" data-goto="analysis">
+          <div class="qc-icon">📊</div>
+          <h3>Algorithm Analysis</h3>
+          <p>Time complexity charts &amp; comparisons</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 2 — DIVIDE & CONQUER
+    ════════════════════════════════════════════════════════════ -->
+    <section id="divide-conquer" class="page-section">
+      <div class="section-header">
+        <h1>Divide &amp; Conquer</h1>
+        <p>Sorting and searching algorithms with step-by-step traces</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="dc-sorting">Sorting</button>
+        <button class="tab-btn" data-tab="dc-searching">Searching</button>
+      </div>
+
+      <!-- Sorting Tab -->
+      <div id="dc-sorting" class="tab-pane active">
+        <div class="two-col">
+          <div class="glass-card">
+            <h3 class="card-title">Configure</h3>
+            <div class="form-group">
+              <label for="sort-array">Array (comma-separated integers)</label>
+              <input id="sort-array" class="form-input" type="text" value="64,34,25,12,22,11,90,45,73,8"/>
+            </div>
+            <div class="form-group">
+              <label for="sort-order">Array Order</label>
+              <select id="sort-order" class="form-select">
+                <option value="random">Random</option>
+                <option value="sorted">Already Sorted</option>
+                <option value="reverse">Reverse Sorted</option>
+              </select>
+            </div>
+            <div class="btn-row">
+              <button id="run-merge-sort" class="btn btn-primary">Run Merge Sort</button>
+              <button id="run-quick-sort" class="btn btn-secondary">Run Quick Sort</button>
+              <button id="run-both-sort" class="btn btn-accent">Compare Both</button>
+            </div>
+          </div>
+          <div class="glass-card">
+            <h3 class="card-title">Complexity Reference</h3>
+            <table class="info-table">
+              <thead><tr><th>Algorithm</th><th>Best</th><th>Avg</th><th>Worst</th><th>Space</th></tr></thead>
+              <tbody>
+                <tr><td>Merge Sort</td><td class="green">O(n log n)</td><td class="green">O(n log n)</td><td class="green">O(n log n)</td><td>O(n)</td></tr>
+                <tr><td>Quick Sort</td><td class="green">O(n log n)</td><td class="green">O(n log n)</td><td class="red">O(n²)</td><td>O(log n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="sort-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Searching Tab -->
+      <div id="dc-searching" class="tab-pane">
+        <div class="two-col">
+          <div class="glass-card">
+            <h3 class="card-title">Configure</h3>
+            <div class="form-group">
+              <label for="search-array">Sorted Array (comma-separated)</label>
+              <input id="search-array" class="form-input" type="text" value="2,5,8,12,16,23,38,56,72,91"/>
+            </div>
+            <div class="form-group">
+              <label for="search-target">Target Value</label>
+              <input id="search-target" class="form-input" type="number" value="23"/>
+            </div>
+            <div class="btn-row">
+              <button id="run-binary-search" class="btn btn-primary">Binary Search</button>
+              <button id="run-linear-search" class="btn btn-secondary">Linear Search</button>
+            </div>
+          </div>
+          <div class="glass-card">
+            <h3 class="card-title">Complexity Reference</h3>
+            <table class="info-table">
+              <thead><tr><th>Algorithm</th><th>Best</th><th>Worst</th></tr></thead>
+              <tbody>
+                <tr><td>Binary Search</td><td class="green">O(1)</td><td class="green">O(log n)</td></tr>
+                <tr><td>Linear Search</td><td class="green">O(1)</td><td class="red">O(n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="search-result" class="result-area hidden"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 3 — GREEDY
+    ════════════════════════════════════════════════════════════ -->
+    <section id="greedy" class="page-section">
+      <div class="section-header">
+        <h1>Greedy Algorithms</h1>
+        <p>Locally optimal choices for globally efficient solutions</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="g-knapsack">Fractional Knapsack</button>
+        <button class="tab-btn" data-tab="g-jobs">Job Scheduling</button>
+      </div>
+
+      <!-- Fractional Knapsack -->
+      <div id="g-knapsack" class="tab-pane active">
+        <div class="glass-card">
+          <h3 class="card-title">Items</h3>
+          <div class="form-group">
+            <label for="g-capacity">Knapsack Capacity</label>
+            <input id="g-capacity" class="form-input" type="number" value="50" min="1"/>
+          </div>
+          <div class="dynamic-table-wrap">
+            <table class="dynamic-table" id="g-items-table">
+              <thead><tr><th>ID</th><th>Weight</th><th>Value</th><th>Value/Weight</th><th></th></tr></thead>
+              <tbody id="g-items-body">
+                <tr><td>A</td><td><input class="tbl-input" type="number" value="10" min="1"/></td><td><input class="tbl-input" type="number" value="60" min="0"/></td><td class="ratio-cell">6.00</td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>B</td><td><input class="tbl-input" type="number" value="20" min="1"/></td><td><input class="tbl-input" type="number" value="100" min="0"/></td><td class="ratio-cell">5.00</td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>C</td><td><input class="tbl-input" type="number" value="30" min="1"/></td><td><input class="tbl-input" type="number" value="120" min="0"/></td><td class="ratio-cell">4.00</td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button id="g-add-item" class="btn btn-ghost">+ Add Item</button>
+            <button id="run-greedy-knapsack" class="btn btn-primary">Solve Fractional Knapsack</button>
+          </div>
+        </div>
+        <div id="g-knapsack-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Job Scheduling -->
+      <div id="g-jobs" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Jobs</h3>
+          <div class="dynamic-table-wrap">
+            <table class="dynamic-table" id="g-jobs-table">
+              <thead><tr><th>Job ID</th><th>Deadline</th><th>Profit</th><th></th></tr></thead>
+              <tbody id="g-jobs-body">
+                <tr><td>J1</td><td><input class="tbl-input" type="number" value="4" min="1"/></td><td><input class="tbl-input" type="number" value="20" min="0"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>J2</td><td><input class="tbl-input" type="number" value="1" min="1"/></td><td><input class="tbl-input" type="number" value="10" min="0"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>J3</td><td><input class="tbl-input" type="number" value="1" min="1"/></td><td><input class="tbl-input" type="number" value="40" min="0"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>J4</td><td><input class="tbl-input" type="number" value="1" min="1"/></td><td><input class="tbl-input" type="number" value="30" min="0"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button id="g-add-job" class="btn btn-ghost">+ Add Job</button>
+            <button id="run-job-scheduling" class="btn btn-primary">Schedule Jobs</button>
+          </div>
+        </div>
+        <div id="g-jobs-result" class="result-area hidden"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 4 — DYNAMIC PROGRAMMING
+    ════════════════════════════════════════════════════════════ -->
+    <section id="dynamic-programming" class="page-section">
+      <div class="section-header">
+        <h1>Dynamic Programming</h1>
+        <p>Optimal substructure &amp; memoization-based solutions</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="dp-knapsack">0/1 Knapsack</button>
+        <button class="tab-btn" data-tab="dp-lcs">LCS</button>
+        <button class="tab-btn" data-tab="dp-tsp">TSP (Held-Karp)</button>
+      </div>
+
+      <!-- 0/1 Knapsack -->
+      <div id="dp-knapsack" class="tab-pane active">
+        <div class="glass-card">
+          <h3 class="card-title">0/1 Knapsack (DP)</h3>
+          <div class="form-group">
+            <label for="dp-capacity">Capacity</label>
+            <input id="dp-capacity" class="form-input" type="number" value="50" min="1"/>
+          </div>
+          <div class="dynamic-table-wrap">
+            <table class="dynamic-table">
+              <thead><tr><th>ID</th><th>Weight</th><th>Value</th><th></th></tr></thead>
+              <tbody id="dp-items-body">
+                <tr><td>A</td><td><input class="tbl-input" type="number" value="10" min="1"/></td><td><input class="tbl-input" type="number" value="60" min="0"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>B</td><td><input class="tbl-input" type="number" value="20" min="1"/></td><td><input class="tbl-input" type="number" value="100" min="0"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>C</td><td><input class="tbl-input" type="number" value="30" min="1"/></td><td><input class="tbl-input" type="number" value="120" min="0"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-row">
+            <button id="dp-add-item" class="btn btn-ghost">+ Add Item</button>
+            <button id="run-dp-knapsack" class="btn btn-primary">Solve 0/1 Knapsack</button>
+          </div>
+        </div>
+        <div id="dp-knapsack-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- LCS -->
+      <div id="dp-lcs" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Longest Common Subsequence</h3>
+          <div class="form-group">
+            <label for="lcs-s1">String 1</label>
+            <input id="lcs-s1" class="form-input" type="text" value="AGGTAB"/>
+          </div>
+          <div class="form-group">
+            <label for="lcs-s2">String 2</label>
+            <input id="lcs-s2" class="form-input" type="text" value="GXTXAYB"/>
+          </div>
+          <div class="btn-row">
+            <button id="run-lcs" class="btn btn-primary">Find LCS</button>
+          </div>
+        </div>
+        <div id="dp-lcs-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- TSP DP -->
+      <div id="dp-tsp" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">TSP — Held-Karp DP</h3>
+          <p class="hint-text">Enter an n×n distance matrix. One row per line, values comma-separated. Use 0 for diagonal.</p>
+          <div class="form-group">
+            <label for="dp-tsp-matrix">Distance Matrix</label>
+            <textarea id="dp-tsp-matrix" class="form-textarea" rows="5">0,10,15,20
+10,0,35,25
+15,35,0,30
+20,25,30,0</textarea>
+          </div>
+          <div class="btn-row">
+            <button id="run-dp-tsp" class="btn btn-primary">Solve TSP (DP)</button>
+          </div>
+        </div>
+        <div id="dp-tsp-result" class="result-area hidden"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 5 — GRAPH ALGORITHMS
+    ════════════════════════════════════════════════════════════ -->
+    <section id="graph" class="page-section">
+      <div class="section-header">
+        <h1>Graph Algorithms</h1>
+        <p>Traversal, shortest paths, and minimum spanning trees</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="gr-traversal">BFS / DFS</button>
+        <button class="tab-btn" data-tab="gr-dijkstra">Dijkstra</button>
+        <button class="tab-btn" data-tab="gr-fw">Floyd-Warshall</button>
+        <button class="tab-btn" data-tab="gr-mst">Prim / Kruskal</button>
+      </div>
+
+      <!-- BFS / DFS -->
+      <div id="gr-traversal" class="tab-pane active">
+        <div class="glass-card">
+          <h3 class="card-title">Graph Traversal</h3>
+          <p class="hint-text">Adjacency list — unweighted. Format: <code>{"A":["B","C"],"B":["D"],...}</code></p>
+          <div class="form-group">
+            <label for="trav-graph">Graph (JSON)</label>
+            <textarea id="trav-graph" class="form-textarea" rows="5">{"A":["B","C"],"B":["D","E"],"C":["F"],"D":[],"E":["F"],"F":[]}</textarea>
+          </div>
+          <div class="form-group">
+            <label for="trav-start">Start Node</label>
+            <input id="trav-start" class="form-input" type="text" value="A"/>
+          </div>
+          <div class="btn-row">
+            <button id="run-bfs" class="btn btn-primary">Run BFS</button>
+            <button id="run-dfs" class="btn btn-secondary">Run DFS</button>
+          </div>
+        </div>
+        <div id="trav-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Dijkstra -->
+      <div id="gr-dijkstra" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Dijkstra's Shortest Path</h3>
+          <p class="hint-text">Weighted adjacency list. Format: <code>{"A":[["B",4],["C",1]],...}</code></p>
+          <div class="form-group">
+            <label for="dijk-graph">Graph (JSON)</label>
+            <textarea id="dijk-graph" class="form-textarea" rows="5">{"A":[["B",4],["C",1]],"B":[["D",1]],"C":[["B",2],["D",5]],"D":[]}</textarea>
+          </div>
+          <div class="two-input-row">
+            <div class="form-group">
+              <label for="dijk-start">Start Node</label>
+              <input id="dijk-start" class="form-input" type="text" value="A"/>
+            </div>
+            <div class="form-group">
+              <label for="dijk-end">End Node (optional)</label>
+              <input id="dijk-end" class="form-input" type="text" value="D"/>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="run-dijkstra" class="btn btn-primary">Run Dijkstra</button>
+          </div>
+        </div>
+        <div id="dijk-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Floyd-Warshall -->
+      <div id="gr-fw" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Floyd-Warshall All-Pairs SP</h3>
+          <div class="form-group">
+            <label for="fw-nodes">Nodes (comma-separated)</label>
+            <input id="fw-nodes" class="form-input" type="text" value="A,B,C,D"/>
+          </div>
+          <div class="form-group">
+            <label for="fw-edges">Edges (JSON array)</label>
+            <textarea id="fw-edges" class="form-textarea" rows="5">[{"from":"A","to":"B","weight":3},{"from":"A","to":"C","weight":8},{"from":"B","to":"C","weight":2},{"from":"C","to":"D","weight":1},{"from":"D","to":"A","weight":4}]</textarea>
+          </div>
+          <div class="btn-row">
+            <button id="run-fw" class="btn btn-primary">Run Floyd-Warshall</button>
+          </div>
+        </div>
+        <div id="fw-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Prim / Kruskal -->
+      <div id="gr-mst" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Minimum Spanning Tree</h3>
+          <p class="hint-text">Weighted adjacency list for Prim: <code>{"A":[["B",2],["C",3]],...}</code></p>
+          <div class="form-group">
+            <label for="mst-graph">Graph (JSON — weighted adjacency list)</label>
+            <textarea id="mst-graph" class="form-textarea" rows="5">{"A":[["B",2],["C",3]],"B":[["A",2],["C",1],["D",4]],"C":[["A",3],["B",1],["D",5]],"D":[["B",4],["C",5]]}</textarea>
+          </div>
+          <div class="form-group">
+            <label for="mst-start">Start Node (for Prim)</label>
+            <input id="mst-start" class="form-input" type="text" value="A"/>
+          </div>
+          <div class="form-group">
+            <label for="mst-edges-kruskal">Edges for Kruskal (JSON array)</label>
+            <textarea id="mst-edges-kruskal" class="form-textarea" rows="4">[{"from":"A","to":"B","weight":2},{"from":"A","to":"C","weight":3},{"from":"B","to":"C","weight":1},{"from":"B","to":"D","weight":4},{"from":"C","to":"D","weight":5}]</textarea>
+          </div>
+          <div class="btn-row">
+            <button id="run-prim" class="btn btn-primary">Run Prim</button>
+            <button id="run-kruskal" class="btn btn-secondary">Run Kruskal</button>
+          </div>
+        </div>
+        <div id="mst-result" class="result-area hidden"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 6 — BACKTRACKING & B&B
+    ════════════════════════════════════════════════════════════ -->
+    <section id="backtracking" class="page-section">
+      <div class="section-header">
+        <h1>Backtracking &amp; Branch &amp; Bound</h1>
+        <p>Exhaustive search with intelligent pruning</p>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="bt-queens">N-Queens</button>
+        <button class="tab-btn" data-tab="bt-coloring">Graph Coloring</button>
+        <button class="tab-btn" data-tab="bt-tsp">TSP B&amp;B</button>
+      </div>
+
+      <!-- N-Queens -->
+      <div id="bt-queens" class="tab-pane active">
+        <div class="two-col">
+          <div class="glass-card">
+            <h3 class="card-title">N-Queens</h3>
+            <div class="form-group">
+              <label for="queens-n">Board Size (N)</label>
+              <input id="queens-n" class="form-input" type="number" value="8" min="1" max="12"/>
+            </div>
+            <p class="hint-text">Place N queens on an N×N board so no two attack each other.</p>
+            <div class="btn-row">
+              <button id="run-queens" class="btn btn-primary">Solve N-Queens</button>
+            </div>
+          </div>
+          <div id="queens-board-wrap" class="glass-card board-preview-card hidden">
+            <h3 class="card-title">Solution Board <span id="queens-nav"></span></h3>
+            <div id="queens-board" class="nq-board"></div>
+            <div class="btn-row" style="margin-top:1rem">
+              <button id="queens-prev" class="btn btn-ghost">← Prev</button>
+              <span id="queens-counter" class="counter-badge"></span>
+              <button id="queens-next" class="btn btn-ghost">Next →</button>
+            </div>
+          </div>
+        </div>
+        <div id="queens-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Graph Coloring -->
+      <div id="bt-coloring" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Graph Coloring</h3>
+          <p class="hint-text">Undirected adjacency list. List both directions for each edge.</p>
+          <div class="form-group">
+            <label for="color-graph">Graph (JSON)</label>
+            <textarea id="color-graph" class="form-textarea" rows="5">{"A":["B","C","D"],"B":["A","C"],"C":["A","B","D"],"D":["A","C"]}</textarea>
+          </div>
+          <div class="form-group">
+            <label for="color-k">Number of Colors (leave blank to find chromatic number)</label>
+            <input id="color-k" class="form-input" type="number" placeholder="auto" min="1"/>
+          </div>
+          <div class="btn-row">
+            <button id="run-coloring" class="btn btn-primary">Solve Graph Coloring</button>
+          </div>
+        </div>
+        <div id="color-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- TSP B&B -->
+      <div id="bt-tsp" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">TSP — Branch &amp; Bound</h3>
+          <p class="hint-text">Enter an n×n distance matrix. One row per line, comma-separated. Max 12 cities.</p>
+          <div class="form-group">
+            <label for="bt-tsp-matrix">Distance Matrix</label>
+            <textarea id="bt-tsp-matrix" class="form-textarea" rows="5">0,10,15,20
+10,0,35,25
+15,35,0,30
+20,25,30,0</textarea>
+          </div>
+          <div class="btn-row">
+            <button id="run-bt-tsp" class="btn btn-primary">Solve TSP (B&amp;B)</button>
+          </div>
+        </div>
+        <div id="bt-tsp-result" class="result-area hidden"></div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 7 — ALGORITHM ANALYSIS
+    ════════════════════════════════════════════════════════════ -->
+    <section id="analysis" class="page-section">
+      <div class="section-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <h1>Algorithm Analysis</h1>
+            <p>Empirical performance benchmarks &amp; complexity comparison</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="loadSample('analysis')">🧪 Load Benchmark Example</button>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="an-sorting">Sorting</button>
+        <button class="tab-btn" data-tab="an-knapsack">Knapsack</button>
+        <button class="tab-btn" data-tab="an-tsp">TSP</button>
+        <button class="tab-btn" data-tab="an-table">Complexity Table</button>
+      </div>
+
+      <!-- Sorting Comparison -->
+      <div id="an-sorting" class="tab-pane active">
+        <div class="glass-card">
+          <h3 class="card-title">Merge Sort vs Quick Sort</h3>
+          <div class="two-input-row">
+            <div class="form-group">
+              <label for="an-sort-sizes">Input Sizes (comma-separated)</label>
+              <input id="an-sort-sizes" class="form-input" type="text" value="50,100,250,500,1000,2500,5000"/>
+            </div>
+            <div class="form-group">
+              <label for="an-sort-order">Array Order</label>
+              <select id="an-sort-order" class="form-select">
+                <option value="random">Random</option>
+                <option value="sorted">Already Sorted</option>
+                <option value="reverse">Reverse Sorted</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="run-sort-analysis" class="btn btn-primary">Run Benchmark</button>
+          </div>
+        </div>
+        <div class="glass-card chart-card">
+          <canvas id="sort-chart" height="120"></canvas>
+        </div>
+        <div id="an-sort-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Knapsack Comparison -->
+      <div id="an-knapsack" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Greedy Fractional vs DP 0/1 Knapsack</h3>
+          <div class="two-input-row">
+            <div class="form-group">
+              <label for="an-ks-sizes">Item Counts (comma-separated)</label>
+              <input id="an-ks-sizes" class="form-input" type="text" value="5,10,20,50,100,200"/>
+            </div>
+            <div class="form-group">
+              <label for="an-ks-capacity">Knapsack Capacity</label>
+              <input id="an-ks-capacity" class="form-input" type="number" value="100"/>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="run-ks-analysis" class="btn btn-primary">Run Benchmark</button>
+          </div>
+        </div>
+        <div class="glass-card chart-card">
+          <canvas id="ks-chart" height="120"></canvas>
+        </div>
+        <div id="an-ks-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- TSP Comparison -->
+      <div id="an-tsp" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">TSP: Held-Karp DP vs Branch &amp; Bound</h3>
+          <div class="form-group">
+            <label for="an-tsp-sizes">City Counts (comma-separated, max 12)</label>
+            <input id="an-tsp-sizes" class="form-input" type="text" value="3,4,5,6,7,8,9,10"/>
+          </div>
+          <div class="btn-row">
+            <button id="run-tsp-analysis" class="btn btn-primary">Run Benchmark</button>
+          </div>
+        </div>
+        <div class="glass-card chart-card">
+          <canvas id="tsp-chart" height="120"></canvas>
+        </div>
+        <div id="an-tsp-result" class="result-area hidden"></div>
+      </div>
+
+      <!-- Complexity Table -->
+      <div id="an-table" class="tab-pane">
+        <div class="glass-card">
+          <h3 class="card-title">Full Complexity Registry</h3>
+          <div class="btn-row">
+            <button id="run-complexity-table" class="btn btn-primary">Load Complexity Data</button>
+          </div>
+        </div>
+        <div id="complexity-table-result" class="result-area hidden"></div>
+      </div>
+    </section>
+    
+    <!-- ════════════════════════════════════════════════════════════
+         SECTION 8 — CITY SIMULATION (INTEGRATION)
+    ════════════════════════════════════════════════════════════ -->
+    <section id="simulation" class="page-section">
+      <div class="section-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end">
+          <div>
+            <h1>City Simulation</h1>
+            <p>Real-world Urban Mobility Integration: Routing + Scheduling + Optimization</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="loadSample('simulation')">🏙️ Load City Example</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="glass-card">
+          <h3 class="card-title">1. Define City Map (Graph)</h3>
+          <div class="form-group">
+            <label for="sim-graph">Graph (JSON — nodes & edges)</label>
+            <textarea id="sim-graph" class="form-textarea" rows="6">
+{
+  "nodes": ["A", "B", "C", "D", "E"],
+  "edges": [
+    {"from": "A", "to": "B", "weight": 5},
+    {"from": "B", "to": "C", "weight": 10},
+    {"from": "A", "to": "C", "weight": 20},
+    {"from": "C", "to": "D", "weight": 3},
+    {"from": "D", "to": "E", "weight": 7},
+    {"from": "B", "to": "E", "weight": 15}
+  ]
+}
+            </textarea>
+          </div>
+          
+          <h3 class="card-title">2. Delivery Requests</h3>
+          <div class="dynamic-table-wrap" style="max-height:200px;overflow-y:auto">
+            <table class="dynamic-table">
+              <thead><tr><th>ID</th><th>Pick</th><th>Drop</th><th>$</th><th></th></tr></thead>
+              <tbody id="sim-req-body">
+                <tr><td>R1</td><td><input class="tbl-input" style="width:40px" value="A"/></td><td><input class="tbl-input" style="width:40px" value="D"/></td><td><input class="tbl-input" style="width:40px" value="50"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+                <tr><td>R2</td><td><input class="tbl-input" style="width:40px" value="B"/></td><td><input class="tbl-input" style="width:40px" value="E"/></td><td><input class="tbl-input" style="width:40px" value="80"/></td><td><button class="tbl-del" onclick="removeRow(this)">×</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button id="sim-add-req" class="btn btn-ghost" style="margin-top:8px">+ Add Request</button>
+        </div>
+
+        <div class="glass-card">
+          <h3 class="card-title">3. Vehicles & Constraints</h3>
+          <div class="form-group">
+            <label for="sim-vehicles">Vehicles (JSON)</label>
+            <textarea id="sim-vehicles" class="form-textarea" rows="3">
+[{"id": "V1", "start_node": "A"}, {"id": "V2", "start_node": "C"}]
+            </textarea>
+          </div>
+          <div class="form-group">
+            <label for="sim-constraints">Max Distance per Vehicle</label>
+            <input id="sim-constraints" class="form-input" type="number" value="30"/>
+          </div>
+          
+          <div class="btn-row" style="margin-top:24px">
+            <button id="run-simulation" class="btn btn-primary" style="width:100%;justify-content:center">
+               🚀 Run Integration Simulation
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sim-result" class="result-area hidden"></div>
+    </section>
+
+    <footer class="app-footer">
+      <div class="footer-left">
+        <span class="status-dot"></span>
+        System Status: <span style="color:var(--green)">Operational</span>
+      </div>
+      <div class="footer-right">
+        Smart Urban Mobility & Optimization System &copy; 2026 • v1.0.0
+      </div>
+    </footer>
+
+  </main>
+</div><!-- /app-shell -->
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/divide_conquer.js"></script>
+<script src="/static/js/greedy.js"></script>
+<script src="/static/js/dynamic_programming.js"></script>
+<script src="/static/js/graph.js"></script>
+<script src="/static/js/backtracking.js"></script>
+<script src="/static/js/analysis.js"></script>
+<script src="/static/js/simulation.js"></script>
+</body>
+</html>
